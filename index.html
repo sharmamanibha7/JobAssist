@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Assist</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">Job Assist</h1>
+    <p class="tagline">Compare your resume to the job and get interview-ready</p>
+  </header>
+
+  <main class="main">
+    <section class="card form-card">
+      <h2>Input</h2>
+      <div class="field">
+        <label for="job-link">Job link</label>
+        <div class="link-row">
+          <input type="url" id="job-link" placeholder="https://...">
+          <button type="button" id="fetch-link" class="btn btn-primary">Extract job description</button>
+          <button type="button" id="open-link" class="btn btn-secondary">Open link</button>
+        </div>
+        <p id="fetch-status" class="hint status-inline"></p>
+      </div>
+      <div class="field jd-hidden" aria-hidden="true">
+        <label for="jd-text">Job description</label>
+        <textarea id="jd-text" rows="4"></textarea>
+      </div>
+      <div class="field">
+        <label for="resume-file">Resume <span class="required">*</span></label>
+        <div class="upload-row">
+          <input type="file" id="resume-file" accept=".pdf,.txt">
+          <span id="resume-name" class="file-name">No file chosen</span>
+        </div>
+        <p class="hint">PDF or TXT. For PDF, text is extracted for matching.</p>
+      </div>
+      <button type="button" id="analyze-btn" class="btn btn-primary">Analyze fit</button>
+    </section>
+
+    <section id="results-section" class="card results-card hidden">
+      <h2>Your fit</h2>
+      <div id="fit-badge" class="fit-badge"></div>
+      <p id="fit-score" class="fit-score"></p>
+
+      <h3>Skillset</h3>
+      <div class="skills-three">
+        <div class="skills-col matched">
+          <h4>Matched skills</h4>
+          <ul id="matched-skills"></ul>
+        </div>
+        <div class="skills-col missing-critical">
+          <h4>Missing critical</h4>
+          <ul id="missing-critical"></ul>
+        </div>
+        <div class="skills-col missing-nice">
+          <h4>Missing nice-to-have</h4>
+          <ul id="missing-nice"></ul>
+        </div>
+      </div>
+
+      <div class="field keywords-block">
+        <h4>Keywords to add for ATS</h4>
+        <p class="hint">Exact phrases from the JD to include in your resume.</p>
+        <ul id="keywords-to-add"></ul>
+      </div>
+
+      <div class="interview-block">
+        <button type="button" id="gen-questions-btn" class="btn btn-secondary">Generate potential interview questions</button>
+        <div id="interview-questions" class="interview-list hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
